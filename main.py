@@ -10,8 +10,6 @@ while True:
 
     data = response.json()
 
-    print("teh data is here",data)
-
     # work on the output kml file
 
     nodes = {}
@@ -41,10 +39,21 @@ while True:
         # add towers as points
         file.newpoint(name=f"Tower {TowerCount}", coords = [pos])
 
-        coords +=1
+        TowerCount +=1
 
 
     file.newlinestring(name=id, coords = coords)
 
-    file.save("test.kml")
+    name = input("enter name of the .kml file : ")
+
+    if name == "":
+        name=f"{lineId}"
+
+    try:
+        file.save(f"{name}.kml")
+
+        print("file saved successfully!! ")
+
+    except Exception as e:
+        print(f"an error happened : {e}")
 
