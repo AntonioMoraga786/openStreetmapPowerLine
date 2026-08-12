@@ -2,13 +2,8 @@ import requests
 import simplekml
 
 
-
-headers = {
-    "User-Agent": "MyPowerLineMapper "
-}
-
 while True:
-    lineId = 318302070#input("Enter the power line id : ")
+    lineId = input("Enter the power line id : ")
     url = f"https://api.openstreetmap.org/api/0.6/way/{lineId}/full.json"
 
     response = requests.get(url)
@@ -37,13 +32,19 @@ while True:
     
 
     coords = []
+
+    TowerCount = 0
     for node in line:
         pos = nodes[node]
         coords.append(pos)
 
+        # add towers as points
+        file.newpoint(name=f"Tower {TowerCount}", coords = [pos])
+
+        coords +=1
+
+
     file.newlinestring(name=id, coords = coords)
 
     file.save("test.kml")
-
-    quit()
 
